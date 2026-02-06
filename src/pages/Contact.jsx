@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 
 const scalevariants = {
   hidden: { opacity: 0, scale: 0.8 },
@@ -31,24 +31,25 @@ const Contact = () => {
             viewport={{ once: true }}
           >
             <h3 className="text-xl font-semibold text-primary-500 md:text-xl lg:text-3xl 2xl:text-4xl">
-              Blueleaf Ads
+              Abdalawy Services
             </h3>
             <p className="mb-8 mt-4 w-full text-sm !leading-relaxed text-black md:w-full md:text-base lg:mt-6 lg:w-3/4 lg:text-base">
-              We offer custom designs and strategic advertising solutions to
-              elevate your brand. From promotional gifts and printing services
-              to bespoke advertising strategies, our team is ready to support
-              your needs. Contact us via phone, email, or visit our Dubai office
-              for a personalized consultation. Let’s collaborate to bring your
-              advertising vision to life!
+              We offer reliable travel and tourism services, including
+              immigration solutions, holiday packages, and complete document
+              clearing support. From visa assistance and travel arrangements to
+              government approvals and documentation, our team ensures a smooth
+              and hassle-free experience. Contact us by phone, email, or visit
+              our Dubai office for personalized assistance. Let’s help you plan,
+              process, and proceed with confidence.
             </p>
             <p className="my-4 bg-[url('/images/icons/phone.svg')] bg-contain bg-left bg-no-repeat pl-9 text-sm font-medium text-black md:text-base lg:text-base">
-              Tel : 04 379 4618, Mob : +971 55 763 7146
+              Mob : +971 55 716 7147
             </p>
             <p className="my-4 bg-[url('/images/icons/mail.svg')] bg-contain bg-left bg-no-repeat pl-9 text-sm font-medium text-black md:text-base lg:text-base">
-              info@blueleaf.ae
+              info@abdalawygroup.com
             </p>
             <p className="my-4 bg-[url('/images/icons/map.svg')] bg-contain bg-left bg-no-repeat pl-9 text-sm font-medium text-black md:text-base lg:text-base">
-              Al Asher Office Building, Dubai, U.A.E
+              Xavier Business Center, Deira, Dubai.
             </p>
           </motion.div>
           <motion.div
@@ -61,7 +62,7 @@ const Contact = () => {
             viewport={{ once: true }}
           >
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5183.300168321855!2d55.431535795829895!3d25.286440843851555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5f73b42e3551%3A0xaa00a9e4a0f5ad19!2seffor%20advertising!5e1!3m2!1sen!2sae!4v1727441842153!5m2!1sen!2sae"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5261.506474155275!2d55.31596690000001!3d25.2742768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5d000f42ebdd%3A0xe8b00d4bee46b3e6!2sXavier%20Business%20Center!5e1!3m2!1sen!2sae!4v1768239067935!5m2!1sen!2sae"
               style={{ border: 0 }}
               height="450"
               allowFullScreen={true}

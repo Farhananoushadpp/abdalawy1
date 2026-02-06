@@ -1,5 +1,5 @@
 import Banner from "../components/Banner";
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { useEffect } from "react";
 
 const scalevariants = {
@@ -20,7 +20,7 @@ const Home = () => {
     <main>
       <Banner />
       <section
-        className="custom_bg px-4 py-8 md:px-6 lg:px-5 lg:py-28"
+        className="bg-primary-500 px-4 py-8 md:px-6 lg:px-5 lg:py-28"
         id="ourStory"
       >
         <div className="container mx-auto grid grid-cols-12 items-center">
@@ -33,28 +33,28 @@ const Home = () => {
             viewport={{ once: true }}
           >
             <h2 className="mb-4 text-center text-xl font-semibold text-secondary-500 lg:mb-7 lg:text-left lg:text-3xl">
-              About Blueleaf
+              About Abdalawy Services
             </h2>
-            <p className="text-sm leading-relaxed text-white lg:text-base lg:leading-loose">
-              Since 2012, we have been experts in printing and branding, proudly
-              serving hundreds of satisfied customers. Our commitment to timely
-              delivery and exceptional service has earned us the trust of our
-              clients. We take great pride in supporting our customers on their
-              successful journeys and look forward to continuing this
-              partnership.
-              <br />
-              We offer a wide range of printing services, including hoarding
-              graphics, wall graphics, offset and digital printing, as well as
-              high-quality printed packaging. Our expertise extends to
-              placemats, coffee cups, and other custom printing products for
-              restaurants and offices. Additionally, we provide banners,
-              displays, large-format fabric banners, and flags. Our goal is to
-              deliver outstanding service and meet the diverse needs of our
-              customers.
+            <p className="text-justify text-sm leading-relaxed text-white lg:text-base lg:leading-loose">
+              Abdalawy has been a trusted name in travel and tourism services,
+              proudly assisting hundreds of clients with reliable and
+              professional solutions. Our commitment to timely service,
+              transparency, and customer satisfaction has earned us long-term
+              trust and strong relationships. We take pride in guiding our
+              clients through every step of their journey and look forward to
+              supporting their future plans.
+              <div className="h-4"></div>
+              We offer a comprehensive range of services, including travel and
+              tourism solutions, immigration assistance, customized holiday
+              packages, and document clearing services. Our expertise covers
+              visa processing, travel arrangements, and end-to-end support for
+              individuals and businesses. Our goal is to deliver seamless,
+              efficient, and dependable services that meet the diverse needs of
+              our clients.
             </p>
             <div className="text-center lg:text-left">
               <a
-                href="blueleaf_brochure.pdf"
+                href="#"
                 target="_blank"
                 className="mx-auto mt-7 inline-flex items-center justify-center rounded-full border-2 border-secondary-500 bg-transparent px-3 py-2 font-sans text-sm font-medium text-secondary-500 transition-all duration-300 ease-in hover:bg-secondary-500 hover:text-primary-500 lg:mx-0 lg:px-7 lg:py-4 lg:text-base"
               >
@@ -87,7 +87,7 @@ const Home = () => {
             style={{ perspective: "1000px" }}
             viewport={{ once: true }}
           >
-            <img src="/images/logo_secondary.svg" className="w-2/3" alt="" />
+            <img src="/images/logo_white.png" className="w-2/3" alt="" />
           </motion.div>
         </div>
       </section>
@@ -96,7 +96,7 @@ const Home = () => {
           <div className="grid grid-cols-12 py-0 md:grid-cols-12 md:py-10 lg:py-20">
             <div className="col-span-12 grid grid-cols-2 gap-3 md:col-span-6 lg:col-span-5">
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-start"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -106,12 +106,15 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/signboards/01.webp"
-                  alt="about1"
+                  src="/images/travel_and _tourism/1.jpg"
+                  alt="Flight & Ticketing Services"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Flight & Ticketing Services
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-start"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -120,13 +123,16 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <img
-                  className="mt-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/signboards/02.webp"
-                  alt="about2"
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/travel_and _tourism/2.jpg"
+                  alt="Visa & Documentation Assistance"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Visa & Documentation Assistance
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-end"
+                className="relative flex justify-end"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -135,13 +141,16 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <img
-                  className="mb-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/signboards/03.webp"
-                  alt="about3"
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/travel_and _tourism/3.jpg"
+                  alt="Hotel & Accommodation Booking"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Hotel & Accommodation Booking
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-end"
+                className="relative flex justify-end"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -151,9 +160,12 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/signboards/04.webp"
-                  alt="about4"
+                  src="/images/travel_and _tourism/4.jpg"
+                  alt="Holiday & Tour Packages"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Holiday & Tour Packages
+                </p>
               </motion.div>
             </div>
             <div className="col-span-12 flex items-center md:col-span-6 lg:col-span-7">
@@ -166,22 +178,21 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <h3 className="mt-7 text-center font-sans text-xl font-extrabold text-primary-500 md:text-left md:text-xl lg:mt-0 lg:text-4xl">
-                  Indoor & Outdoor Signs
+                  Travel and Tourism Services
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-black lg:mt-5 lg:text-base lg:leading-loose">
-                  We offer a comprehensive range of indoor and outdoor signage
-                  solutions, tailored to elevate your business’s branding. From
-                  office reception signs that create a welcoming atmosphere to
-                  signage for malls, retail stores, warehouses, and buildings,
-                  we provide standout, high-quality designs. Our services cater
-                  to cafes, shops, and other establishments, ensuring visually
-                  appealing signage that communicates your brand message.
-                  Whether you need eye-catching outdoor signs or refined indoor
-                  displays, our team delivers durable, custom-made solutions for
-                  any environment.
+                <p className="mt-3 text-justify font-sans text-sm leading-relaxed text-black lg:mt-5 lg:text-base lg:leading-loose">
+                  We offer a comprehensive range of travel and tourism
+                  solutions, designed to enhance your journey experience. From
+                  visa assistance and flight bookings to hotel reservations and
+                  holiday packages, we provide seamless, well-planned services.
+                  Our offerings cater to individuals, families, and corporate
+                  travelers, ensuring comfort, convenience, and reliability at
+                  every step. Whether you are planning a leisure getaway or a
+                  business trip, our team delivers customized travel solutions
+                  that make every journey smooth, memorable, and stress-free.
                 </p>
                 <a
-                  href="indoor-outdoor-signs"
+                  href="#"
                   className="mx-auto mt-5 table items-center justify-center rounded-full bg-primary-500 px-4 py-2 font-sans text-sm font-medium text-white transition duration-300 ease-in-out hover:scale-105 hover:bg-secondary-600 md:inline-flex lg:mt-7 lg:inline-flex lg:px-6 lg:py-3 lg:text-base"
                 >
                   Know More
@@ -204,20 +215,22 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <h3 className="text-center font-sans text-xl font-extrabold text-primary-500 md:text-left md:text-xl lg:text-4xl">
-                  Paper Bags & Boxes
+                  Immigration Solutions
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-black lg:mt-7 lg:text-base lg:leading-loose">
-                  We offer a variety of eco-friendly and custom-designed paper
-                  bags and boxes, perfect for packaging and promotional needs.
-                  Whether you are looking for luxury gift boxes, branded paper
-                  bags, or sturdy packaging solutions, our products are tailored
-                  to fit your business requirements. From retail stores to
-                  corporate giveaways, our paper bags and boxes come in various
-                  sizes, designs, and finishes, ensuring a premium feel while
-                  being environmentally conscious.
+                <p className="mt-3 text-justify font-sans text-sm leading-relaxed text-black lg:mt-7 lg:text-base lg:leading-loose">
+                  We offer a comprehensive range of immigration solutions,
+                  tailored to support your global relocation goals. From visa
+                  consultations and documentation support to application
+                  processing for work, visit, and residency permits, we ensure a
+                  smooth and reliable process. Our services cater to
+                  individuals, families, and professionals, providing clear
+                  guidance and accurate submissions at every stage. Whether you
+                  are planning to work, study, or settle abroad, our team
+                  delivers trusted, personalized immigration solutions with
+                  efficiency and confidence.
                 </p>
                 <a
-                  href="paper-bags-boxes"
+                  href="#"
                   className="mx-auto mt-5 table items-center justify-center rounded-full bg-primary-500 px-4 py-2 font-sans text-sm font-medium text-white transition duration-300 ease-in-out hover:scale-105 hover:bg-secondary-600 md:inline-flex lg:mt-7 lg:inline-flex lg:px-6 lg:py-3 lg:text-base"
                 >
                   Know More
@@ -226,7 +239,7 @@ const Home = () => {
             </div>
             <div className="col-span-12 mt-7 grid grid-cols-2 gap-3 md:col-span-6 md:mt-0 lg:col-span-5 lg:mt-0">
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-start"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -236,12 +249,15 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/paper_boxes/01.webp"
-                  alt="about1"
+                  src="/images/immigration_services/1.jpg"
+                  alt="Work & Employment Visas"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Work & Employment Visas
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-start"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -250,13 +266,16 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <img
-                  className="mt-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/paper_boxes/2.jpg"
-                  alt="about2"
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/immigration_services/2.jpg"
+                  alt="Visit & Tourist Visas"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Visit & Tourist Visas
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-end"
+                className="relative flex justify-end"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -265,13 +284,16 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <img
-                  className="mb-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/paper_boxes/04.webp"
-                  alt="about3"
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/immigration_services/3.jpg"
+                  alt="Student & Education Visas"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Student & Education Visas
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-end"
+                className="relative flex justify-end"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -281,9 +303,12 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/paper_boxes/03.webp"
-                  alt="about4"
+                  src="/images/immigration_services/4.jpg"
+                  alt="Residency & Settlement Services"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Residency & Settlement Services
+                </p>
               </motion.div>
             </div>
           </div>
@@ -294,7 +319,7 @@ const Home = () => {
           <div className="grid grid-cols-12 py-0 md:grid-cols-12 md:py-10 lg:py-20">
             <div className="col-span-12 grid grid-cols-2 gap-3 md:col-span-6 lg:col-span-5">
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-start"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -304,12 +329,15 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/flags_banners/01.webp"
-                  alt="about1"
+                  src="/images/holiday_packages/1.jpg"
+                  alt="Family Holiday Packages"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-base font-medium text-primary-500">
+                  Family Holiday Packages
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-start"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -318,13 +346,16 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <img
-                  className="mt-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/flags_banners/03.webp"
-                  alt="about2"
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/holiday_packages/2.jpg"
+                  alt="Honeymoon & Couple Packages"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Honeymoon & Couple Packages
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-end"
+                className="relative flex justify-end"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -333,13 +364,16 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <img
-                  className="mb-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/flags_banners/04.webp"
-                  alt="about3"
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/holiday_packages/3.jpg"
+                  alt="Group & Customized Tours"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Group & Customized Tours
+                </p>
               </motion.div>
               <motion.div
-                className="flex justify-end"
+                className="relative flex justify-end"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -349,9 +383,12 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/flags_banners/02.webp"
-                  alt="about4"
+                  src="/images/holiday_packages/4.jpg"
+                  alt="Adventure & Leisure Holidays"
                 />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Adventure & Leisure Holidays
+                </p>
               </motion.div>
             </div>
             <div className="col-span-12 flex items-center md:col-span-6 lg:col-span-7">
@@ -364,22 +401,21 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <h3 className="mt-7 text-center font-sans text-xl font-extrabold text-primary-500 md:text-left md:text-xl lg:mt-0 lg:text-4xl">
-                  Flags & Banners
+                  Holiday Packages
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-black lg:mt-5 lg:text-base lg:leading-loose">
-                  We offer a diverse range of flags and banners to meet your
-                  promotional and branding needs. Our selection includes curved
-                  top flags, L banner flags, and flying banner flags, perfect
-                  for outdoor and indoor displays. We also specialize in banner
-                  stands, pop-up banners, flag printing, and custom flag banners
-                  for various events. Whether you need backdrop banners, sports
-                  banners, hanging banners, or bunting flags, our high-quality
-                  products ensure maximum visibility. For easy setup, we provide
-                  pull-up and roller banners, as well as cloth banners that are
-                  ideal for both commercial and personal use.
+                <p className="mt-3 text-justify font-sans text-sm leading-relaxed text-black lg:mt-5 lg:text-base lg:leading-loose">
+                  We offer a comprehensive range of holiday packages,
+                  thoughtfully designed to create memorable travel experiences.
+                  From relaxing beach getaways and family vacations to honeymoon
+                  trips and group tours, we provide well-planned, high-quality
+                  travel options. Our packages cater to couples, families, and
+                  solo travelers, ensuring comfort, convenience, and value
+                  throughout the journey. Whether you are seeking a peaceful
+                  retreat or an adventure-filled escape, our team delivers
+                  customized holiday solutions tailored to every travel style.
                 </p>
                 <a
-                  href="flags-banners"
+                  href="#"
                   className="mx-auto mt-5 table items-center justify-center rounded-full bg-primary-500 px-4 py-2 font-sans text-sm font-medium text-white transition duration-300 ease-in-out hover:scale-105 hover:bg-secondary-600 md:inline-flex lg:mt-7 lg:inline-flex lg:px-6 lg:py-3 lg:text-base"
                 >
                   Know More
@@ -402,22 +438,22 @@ const Home = () => {
                 viewport={{ once: true }}
               >
                 <h3 className="text-center font-sans text-xl font-extrabold text-primary-500 md:text-left md:text-xl lg:text-4xl">
-                  Corporate Gifts & Promotions
+                  Document Clearing Services
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-black lg:mt-7 lg:text-base lg:leading-loose">
-                  Elevate your brand with our range of customized corporate and
-                  promotional gifts. From USB flash drives, mug printing, and
-                  keychains to diary printing and debossing, we offer
-                  personalized products that make a lasting impression. Our
-                  collection includes leather bags, water bottles, pens, power
-                  banks, business card holders, backpacks, travel bags, stress
-                  balls, and T-shirt and cap printing. We also provide premium
-                  items like leather wallets, wireless chargers, Bluetooth
-                  speakers, wristbands, and beach bags. Whether for events or
-                  giveaways, our gifts help you promote your brand effectively.
+                <p className="mt-3 text-justify font-sans text-sm leading-relaxed text-black lg:mt-7 lg:text-base lg:leading-loose">
+                  We offer a comprehensive range of document clearing services,
+                  designed to simplify your business and personal requirements.
+                  From visa processing and license applications to approvals,
+                  renewals, and government documentation, we ensure accurate and
+                  timely handling. Our services cater to individuals, startups,
+                  and established companies, providing smooth coordination with
+                  relevant authorities. Whether you need support for new
+                  registrations or ongoing compliance, our team delivers
+                  reliable, efficient, and hassle-free document clearing
+                  solutions.
                 </p>
                 <a
-                  href="gifts-promotions"
+                  href="#"
                   className="mx-auto mt-5 table items-center justify-center rounded-full bg-primary-500 px-4 py-2 font-sans text-sm font-medium text-white transition duration-300 ease-in-out hover:scale-105 hover:bg-secondary-600 md:inline-flex lg:mt-7 lg:inline-flex lg:px-6 lg:py-3 lg:text-base"
                 >
                   Know More
@@ -426,7 +462,7 @@ const Home = () => {
             </div>
             <div className="col-span-12 mt-7 grid grid-cols-2 gap-3 md:col-span-6 md:mt-0 lg:col-span-5 lg:mt-0">
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-start"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -436,195 +472,51 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/corporate_gifts/02.webp"
-                  alt="about1"
+                  src="/images/document_clearing/1.jpg"
+                  alt="Visa Processing & Immigration Services"
                 />
-              </motion.div>
-              <motion.div
-                className="flex justify-start"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="mt-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/corporate_gifts/01.webp"
-                  alt="about2"
-                />
-              </motion.div>
-              <motion.div
-                className="flex justify-end"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="mb-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/corporate_gifts/04.webp"
-                  alt="about3"
-                />
-              </motion.div>
-              <motion.div
-                className="flex justify-end"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/corporate_gifts/03.webp"
-                  alt="about4"
-                />
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="bg-gray-100 px-4 py-8 md:px-6 md:py-0 lg:px-5 lg:py-0">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-12 py-0 md:grid-cols-12 md:py-10 lg:py-20">
-            <div className="col-span-12 grid grid-cols-2 gap-3 md:col-span-6 lg:col-span-5">
-              <motion.div
-                className="flex justify-start"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/office_stationary/01.webp"
-                  alt="about1"
-                />
-              </motion.div>
-              <motion.div
-                className="flex justify-start"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="mt-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/office_stationary/02.webp"
-                  alt="about2"
-                />
-              </motion.div>
-              <motion.div
-                className="flex justify-end"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="mb-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/office_stationary/03.webp"
-                  alt="about3"
-                />
-              </motion.div>
-              <motion.div
-                className="flex justify-end"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/office_stationary/04.webp"
-                  alt="about4"
-                />
-              </motion.div>
-            </div>
-            <div className="col-span-12 flex items-center md:col-span-6 lg:col-span-7">
-              <motion.div
-                className="mx-auto w-full pl-0 md:pl-10 lg:pl-28"
-                variants={scalevariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                viewport={{ once: true }}
-              >
-                <h3 className="mt-7 text-center font-sans text-xl font-extrabold text-primary-500 md:text-left md:text-xl lg:mt-0 lg:text-4xl">
-                  Office Stationary
-                </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-black lg:mt-5 lg:text-base lg:leading-loose">
-                  Our Offset and Digital Printing division offers comprehensive
-                  solutions for all your office printing needs. From business
-                  cards, letterheads, and envelopes to brochures, invoices,
-                  computer forms, flyers, and leaflets, we cover it all. We also
-                  specialize in booklets, paper bags, pens, posters, notepads,
-                  notebooks, receipt vouchers, delivery notes, calendars,
-                  certificates, coupons, folders, ID cards, lanyards, invitation
-                  cards, name badges, nameplates, and more. Whatever your
-                  printing requirements, we deliver quality and precision.
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Visa Processing & Immigration Services
                 </p>
-                <a
-                  href="office-stationary"
-                  className="mx-auto mt-5 table items-center justify-center rounded-full bg-primary-500 px-4 py-2 font-sans text-sm font-medium text-white transition duration-300 ease-in-out hover:scale-105 hover:bg-secondary-600 md:inline-flex lg:mt-7 lg:inline-flex lg:px-6 lg:py-3 lg:text-base"
-                >
-                  Know More
-                </a>
               </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="bg-white px-4 py-8 md:px-6 md:py-0 lg:px-5 lg:py-0">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-12 py-0 md:grid-cols-12 md:py-10 lg:py-20">
-            <div className="col-span-12 flex items-center md:col-span-6 lg:col-span-7">
               <motion.div
-                className="mx-auto w-full pr-0 md:pr-10 lg:pr-28"
-                variants={scalevariants}
+                className="relative flex justify-start"
+                variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
                 transition={{ duration: 0.5 }}
+                style={{ perspective: "1000px" }}
                 viewport={{ once: true }}
               >
-                <h3 className="text-center font-sans text-xl font-extrabold text-primary-500 md:text-left md:text-xl lg:text-4xl">
-                  Restaurants Needs
-                </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-black lg:mt-7 lg:text-base lg:leading-loose">
-                  We offer a wide range of customized printing solutions,
-                  including menus, delivery menus (paper stickers), tent cards,
-                  comment cards, light boxes, table mats, vouchers, labels, and
-                  bags. Our expertise extends to name badges, sandwich boxes,
-                  sandwich paper, burger boxes, door hanger menus, takeaway
-                  menus, paper cups, mugs, tea coasters, caps, uniforms, towels,
-                  table talkers, placemats, delivery cartons, delivery bags,
-                  acrylic trays, and plastic bags. Whatever your branding or
-                  packaging needs, we have got you covered!
+                <img
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/document_clearing/2.jpg"
+                  alt="Trade License & Company Registration"
+                />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Trade License & Company Registration
                 </p>
-                <a
-                  href="restaurants-needs"
-                  className="mx-auto mt-5 table items-center justify-center rounded-full bg-primary-500 px-4 py-2 font-sans text-sm font-medium text-white transition duration-300 ease-in-out hover:scale-105 hover:bg-secondary-600 md:inline-flex lg:mt-7 lg:inline-flex lg:px-6 lg:py-3 lg:text-base"
-                >
-                  Know More
-                </a>
               </motion.div>
-            </div>
-            <div className="col-span-12 mt-7 grid grid-cols-2 gap-3 md:col-span-6 md:mt-0 lg:col-span-5 lg:mt-0">
               <motion.div
-                className="flex justify-start"
+                className="relative flex justify-end"
+                variants={flipVariants}
+                initial="hidden"
+                whileInView="visible"
+                transition={{ duration: 0.5 }}
+                style={{ perspective: "1000px" }}
+                viewport={{ once: true }}
+              >
+                <img
+                  className="transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
+                  src="/images/document_clearing/3.jpg"
+                  alt="PRO & Government Liaison Services"
+                />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  PRO & Government Liaison Services
+                </p>
+              </motion.div>
+              <motion.div
+                className="relative flex justify-end"
                 variants={flipVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -634,54 +526,12 @@ const Home = () => {
               >
                 <img
                   className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/restaurant_needs/04.webp"
-                  alt="about1"
+                  src="/images/document_clearing/4.jpg"
+                  alt="Document Attestation & Approvals"
                 />
-              </motion.div>
-              <motion.div
-                className="flex justify-start"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="mt-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/restaurant_needs/01.webp"
-                  alt="about2"
-                />
-              </motion.div>
-              <motion.div
-                className="flex justify-end"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="mb-16 w-3/4 transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/restaurant_needs/02.webp"
-                  alt="about3"
-                />
-              </motion.div>
-              <motion.div
-                className="flex justify-end"
-                variants={flipVariants}
-                initial="hidden"
-                whileInView="visible"
-                transition={{ duration: 0.5 }}
-                style={{ perspective: "1000px" }}
-                viewport={{ once: true }}
-              >
-                <img
-                  className="w-full transform rounded-lg object-cover transition-transform duration-300 ease-in-out hover:scale-105"
-                  src="/images/restaurant_needs/03.webp"
-                  alt="about4"
-                />
+                <p className="absolute bottom-0 left-0 w-full rounded-b-md bg-white bg-opacity-80 p-2 text-center text-sm font-medium text-primary-500 md:text-base">
+                  Document Attestation & Approvals
+                </p>
               </motion.div>
             </div>
           </div>

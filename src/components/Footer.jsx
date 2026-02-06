@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 const slideUpVariants = {
@@ -26,10 +26,10 @@ const Footer = () => {
           </h3>
           <div className="flex flex-col gap-5 text-sm text-white">
             <p className="bg-[url('/images/icons/phone.svg')] bg-contain bg-left bg-no-repeat pl-9 font-sans text-sm text-white md:text-base lg:text-base">
-              +971 55 49 39 145 / +971 50 435 6145
+              +971 55 716 7147
             </p>
             <p className="bg-[url('/images/icons/mail.svg')] bg-contain bg-left bg-no-repeat pl-9 font-sans text-sm text-white md:text-base lg:text-base">
-              info@blueleaf.ae
+              info@abdalawygroup.com
             </p>
             <p className="bg-[url('/images/icons/map.svg')] bg-contain bg-left bg-no-repeat pl-9 font-sans text-sm text-white md:text-base lg:text-base">
               Dubai, United Arab Emirate
@@ -50,39 +50,27 @@ const Footer = () => {
           <div className="grid grid-cols-2 gap-4 text-left text-sm text-white md:grid-cols-1 lg:grid-cols-2 lg:text-base">
             <Link
               className="transition-all duration-300 ease-in hover:text-secondary-400"
-              to="indoor-outdoor-signs"
+              to="#"
             >
-              Indoor & Outdoor Signs
+              Travel and Tourism Services
             </Link>
             <Link
               className="transition-all duration-300 ease-in hover:text-secondary-400"
-              to="paper-bags-boxes"
+              to="#"
             >
-              Paper Bags & Boxes
+              Immigration Solutions
             </Link>
             <Link
               className="transition-all duration-300 ease-in hover:text-secondary-400"
-              to="flags-banners"
+              to="#"
             >
-              Flags & Banners
+              Holiday Packages
             </Link>
             <Link
               className="transition-all duration-300 ease-in hover:text-secondary-400"
-              to="gifts-promotions"
+              to="#"
             >
-              Corporate Gifts & Promotions
-            </Link>
-            <Link
-              className="transition-all duration-300 ease-in hover:text-secondary-400"
-              to="office-stationary"
-            >
-              Office Stationary
-            </Link>
-            <Link
-              className="transition-all duration-300 ease-in hover:text-secondary-400"
-              to="restaurants-needs"
-            >
-              Restaurants Needs
+              Document Clearing Services
             </Link>
           </div>
         </motion.div>
@@ -100,7 +88,7 @@ const Footer = () => {
           <div className="flex flex-wrap gap-3 text-sm lg:flex-col lg:gap-5 lg:text-base">
             <a
               className="flex items-center gap-2 transition-all duration-300 ease-in hover:scale-105"
-              href="https://www.facebook.com/blueleaf.ae"
+              href="https://www.facebook.com/AbdalawyServices"
               target="_blank"
             >
               <img className="w-6" src="/images/icons/fb.svg" alt="Facebook" />
@@ -108,7 +96,7 @@ const Footer = () => {
             </a>
             <a
               className="flex items-center gap-2 transition-all duration-300 ease-in hover:scale-105"
-              href="https://www.instagram.com/blueleaf.ae?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+              href="https://www.instagram.com/abdalawy_services"
               target="_blank"
             >
               <img
@@ -140,7 +128,7 @@ const Footer = () => {
           viewport={{ once: true }}
         >
           <p className="border-t border-primary-700 pt-6 text-center text-sm leading-loose text-white lg:pt-10 lg:text-base">
-            © 2024 Blueleaf. All rights reserved.
+            © 2024 Abdalawy Services. All rights reserved.
           </p>
         </motion.div>
       </div>

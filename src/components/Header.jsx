@@ -52,23 +52,23 @@ const Header = () => {
     <header
       className={`${
         isScrolled
-          ? "fixed top-0 z-20 w-full animate-slideDown bg-primary-500 p-3 drop-shadow-md"
-          : "w-full bg-primary-500 p-3"
+          ? "fixed top-0 z-20 w-full animate-slideDown bg-white p-3 drop-shadow-md"
+          : "w-full bg-white p-3"
       }`}
     >
       <div className="container mx-auto">
         <div className="grid grid-cols-12 items-center">
-          <div className="col-span-6 md:col-span-4 lg:col-span-2">
-            <Link className="block w-2/5" to="/">
+          <div className="col-span-6 md:col-span-4 lg:col-span-3">
+            <Link className="block w-4/5" to="/">
               <img
-                src="/images/logo_secondary.svg"
+                src="/images/logo.png"
                 alt="Logo"
                 className="h-auto w-full"
               />
             </Link>
           </div>
-          <nav className="col-span-12 hidden md:col-span-8 md:block lg:col-span-10">
-            <div className="flex justify-end space-x-6 font-sans font-medium tracking-wider text-white md:text-base lg:text-base">
+          <nav className="col-span-12 hidden md:col-span-8 md:block lg:col-span-9">
+            <div className="flex justify-end space-x-6 font-sans font-semibold tracking-wider text-primary-500 md:text-base lg:text-lg">
               <Link
                 to="/"
                 className={`transition-all duration-300 ease-in hover:scale-105 ${
@@ -97,25 +97,20 @@ const Header = () => {
                   <div className="bg-secondary-500 tracking-normal shadow-lg ring-1 ring-black ring-opacity-5">
                     {[
                       {
-                        label: "Indoor & Outdoor Signs",
-                        href: "indoor-outdoor-signs",
+                        label: "Travel and Tourism",
+                        to: "#",
                       },
                       {
-                        label: "Paper Bags & Boxes",
-                        href: "paper-bags-boxes",
-                      },
-                      { label: "Flags & Banners", href: "flags-banners" },
-                      {
-                        label: "Corporate Gifts & Promotions",
-                        href: "gifts-promotions",
+                        label: "Emmigration Services",
+                        to: "#",
                       },
                       {
-                        label: "Office Stationary",
-                        href: "office-stationary",
+                        label: "Holiday Packages",
+                        to: "#",
                       },
                       {
-                        label: "Restaurants Needs",
-                        href: "restaurants-needs",
+                        label: "Document Clearing Services",
+                        to: "#",
                       },
                     ].map((item, index) => (
                       <Link
@@ -138,7 +133,7 @@ const Header = () => {
                 Contact Us
               </Link>
               <Link
-                to="blueleaf_brochure.pdf"
+                to="#"
                 target="_blank"
                 className="transition-all duration-300 ease-in hover:scale-105"
               >
@@ -207,25 +202,20 @@ const Header = () => {
                 <div className="grid space-y-2 pb-6 pl-8">
                   {[
                     {
-                      label: "Indoor & Outdoor Signs",
-                      to: "indoor-outdoor-signs",
-                    },
-                    { label: "Paper Bags & Boxes", to: "/paper-bags-boxes" },
-                    {
-                      label: "Flags & Banners",
-                      to: "flags-banners",
+                      label: "Travel and Tourism",
+                      to: "#",
                     },
                     {
-                      label: "Corporate Gifts & Promotions",
-                      to: "gifts-promotions",
+                      label: "Emmigration Services",
+                      to: "#",
                     },
                     {
-                      label: "Office Stationary",
-                      to: "office-stationary",
+                      label: "Holiday Packages",
+                      to: "#",
                     },
                     {
-                      label: "Restaurants Needs",
-                      to: "restaurants-needs",
+                      label: "Document Clearing Services",
+                      to: "#",
                     },
                   ].map((item, index) => (
                     <Link
@@ -249,7 +239,7 @@ const Header = () => {
             </Link>
             <Link
               className="pt-2 text-sm font-medium leading-relaxed text-secondary-500"
-              to="blueleaf_brochure.pdf"
+              to="#"
               target="_blank"
               onClick={closeMobileMenu}
             >

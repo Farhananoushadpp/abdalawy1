@@ -1,89 +1,75 @@
 import Slider from "react-animated-slider";
+import { motion } from "framer-motion";
+
+const flipVariants = {
+  hidden: { opacity: 0, rotateY: -90 },
+  visible: { opacity: 1, rotateY: 0 },
+};
 
 const slides = [
   {
     title: (
       <>
-        Brand Your Space
+        Explore the World
         <br />
         <span className="text-secondary-500">Inside and Out!</span>
       </>
     ),
     description:
-      "Elevate your brand presence with dynamic indoor and outdoor solutions that engage and attract your audience effectively.",
+      "Elevate your travel experience with seamless tourism solutions that inspire, connect, and create unforgettable journeys.",
     button: "Contact Us",
-    image: "/images/banners/branding.webp",
+    image: "/images/banners/tourism.webp",
+    service: "Travel and Tourism Services",
   },
   {
     title: (
       <>
-        Signs That Speak
+        Build Your Future
         <br />
-        <span className="text-secondary-500">Volumes!</span>
+        <span className="text-secondary-500">Beyond Borders!</span>
       </>
     ),
     description:
-      "Boost your brand visibility with effective indoor and outdoor signs that engage your audience and clearly communicate your message.",
+      "Elevate your global journey with trusted immigration solutions that guide, support, and open new opportunities worldwide.",
     button: "Contact Us",
-    image: "/images/banners/signage.webp",
+    image: "/images/banners/emmigration.webp",
+    service: "Emmigration Services",
   },
   {
     title: (
       <>
-        Create Impact
+        Enjoy Every Escape
         <br />
-        <span className="text-secondary-500">with Every Wall!</span>
+        <span className="text-secondary-500">Near and Far!</span>
       </>
     ),
     description:
-      "Transform your space with eye-catching wall graphics that enhance branding and creativity. Our designs turn ordinary walls into impactful visual statements.",
+      "Upgrade your holiday moments with thoughtfully planned travel services that relax, inspire, and leave lasting memories.",
     button: "Contact Us",
-    image: "/images/banners/graphics.webp",
+    image: "/images/banners/holidays.webp",
+    service: "Holiday Packages",
   },
   {
     title: (
       <>
-        Pack it Right
+        Simplify Every Process
         <br />
-        <span className="text-secondary-500">Make it Bright!</span>
+        <span className="text-secondary-500">Start to Finish!</span>
       </>
     ),
     description:
-      "Explore eco-friendly paper bags, boxes, and cups that blend style and sustainability, perfect for enhancing your brand while caring for the planet.",
+      "Streamline your approvals with reliable document clearing services that save time, reduce effort, and ensure compliance.",
     button: "Contact Us",
-    image: "/images/banners/paper_bags.webp",
-  },
-  {
-    title: (
-      <>
-        Flags that Wave
-        <br />
-        <span className="text-secondary-500">Your Brand!</span>
-      </>
-    ),
-    description:
-      "Boost your visibility with our vibrant flags and banners, perfect for promoting your brand and making a memorable impression at any event.",
-    button: "Contact Us",
-    image: "/images/banners/flags.webp",
-  },
-  {
-    title: (
-      <>
-        Print Your Passion
-        <br />
-        <span className="text-secondary-500">on Every Tee!</span>
-      </>
-    ),
-    description:
-      "Create custom t-shirts that reflect your unique style and message. With vibrant prints and a variety of designs, we bring your ideas to life on high-quality fabric.",
-    button: "Contact Us",
-    image: "/images/banners/tshirt.webp",
+    image: "/images/banners/document_clearing.webp",
+    service: "Document Clearing Services",
   },
 ];
-
+{
+  /* <Slider autoplay={2000} touchDisabled={true}></Slider> */
+}
 const Banner = () => {
   return (
-    <Slider autoplay={2000} touchDisabled={true}>
+    <Slider touchDisabled={true}>
       {slides.map((item, index) => (
         <div
           key={index}
@@ -92,21 +78,21 @@ const Banner = () => {
             background: `url('${item.image}') no-repeat center center`,
           }}
         >
-          <div className="inner">
-            <h1 className="ease mx-auto max-w-full translate-y-[-20px] transform text-3xl font-extrabold !leading-[1.5] text-white opacity-0 transition-all duration-300 md:max-w-[840px] md:text-4xl md:!leading-snug lg:text-7xl lg:!leading-[1.2]">
+          <div className="inner container mx-auto !p-0">
+            <h1 className="ease max-w-full translate-y-[-20px] transform text-left text-3xl font-extrabold !leading-[1.5] text-white opacity-0 transition-all duration-300 md:max-w-[840px] md:text-4xl md:!leading-snug lg:text-7xl lg:!leading-[1.2]">
               {item.title}
             </h1>
-            <p className="ease mx-auto my-[20px] mb-[30px] max-w-[760px] translate-y-[20px] transform text-base leading-[1.5] text-white opacity-0 transition-all duration-300 md:text-lg lg:text-xl">
+            <p className="ease my-[20px] mb-[30px] max-w-[760px] translate-y-[20px] transform text-left text-base leading-[1.5] text-white opacity-0 transition-all duration-300 md:text-lg lg:text-xl">
               {item.description}
             </p>
             <button
               onClick={() =>
                 window.open(
-                  "//api.whatsapp.com/send?phone=971554939145&text=Hello, I’d like to learn more about the services you offer.",
+                  "//api.whatsapp.com/send?phone=971557167147&text=Hello, I’d like to learn more about the services you offer.",
                   "_blank",
                 )
               }
-              className="ease mx-auto flex translate-y-[20px] transform items-center space-x-2 rounded-full bg-secondary-500 px-5 py-3 text-base font-medium text-white opacity-0 transition-all duration-300 md:px-5 md:py-2 md:text-base lg:px-8 lg:py-4 lg:text-lg"
+              className="ease flex translate-y-[20px] transform items-center space-x-2 rounded-full bg-secondary-500 px-5 py-3 text-base font-medium text-white opacity-0 transition-all duration-300 md:px-5 md:py-2 md:text-base lg:px-8 lg:py-4 lg:text-lg"
             >
               <img
                 src="/images/icons/whatsapp-white.svg"
@@ -115,6 +101,16 @@ const Banner = () => {
               />
               {item.button}
             </button>
+            <motion.span
+              className="absolute -bottom-28 right-0 rounded-md bg-white bg-opacity-50 px-4 py-2 text-sm font-semibold text-black lg:text-xl"
+              variants={flipVariants}
+              initial="hidden"
+              whileInView="visible"
+              transition={{ duration: 0.5 }}
+              style={{ perspective: "1000px" }}
+            >
+              {item.service}
+            </motion.span>
           </div>
         </div>
       ))}

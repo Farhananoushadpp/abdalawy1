@@ -53,14 +53,14 @@
   }
   .loader:before {
     animation: ball1 1s infinite;
-    background-color: #0a4e8a;
-    box-shadow: 30px 0 0 #dcba28;
+    background-color: #2e3192;
+    box-shadow: 30px 0 0 #e66704;
     margin-bottom: 10px;
   }
   .loader:after {
     animation: ball2 1s infinite;
-    background-color: #dcba28;
-    box-shadow: 30px 0 0 #0a4e8a;
+    background-color: #e66704;
+    box-shadow: 30px 0 0 #2e3192;
   }
 
   @keyframes rotate {
@@ -77,30 +77,30 @@
 
   @keyframes ball1 {
     0% {
-      box-shadow: 30px 0 0 #dcba28;
+      box-shadow: 30px 0 0 #e66704;
     }
     50% {
-      box-shadow: 0 0 0 #dcba28;
+      box-shadow: 0 0 0 #e66704;
       margin-bottom: 0;
       transform: translate(15px, 15px);
     }
     100% {
-      box-shadow: 30px 0 0 #dcba28;
+      box-shadow: 30px 0 0 #e66704;
       margin-bottom: 10px;
     }
   }
 
   @keyframes ball2 {
     0% {
-      box-shadow: 30px 0 0 #0a4e8a;
+      box-shadow: 30px 0 0 #2e3192;
     }
     50% {
-      box-shadow: 0 0 0 #0a4e8a;
+      box-shadow: 0 0 0 #2e3192;
       margin-top: -20px;
       transform: translate(15px, 15px);
     }
     100% {
-      box-shadow: 30px 0 0 #0a4e8a;
+      box-shadow: 30px 0 0 #2e3192;
       margin-top: 0;
     }
   }
@@ -116,7 +116,7 @@
 }
 
 .slider {
-  @apply relative h-[600px] w-full overflow-hidden md:h-[500px] lg:h-[750px];
+  @apply relative h-[600px] w-full overflow-hidden md:h-[500px] lg:h-[900px];
 
   & a {
     &.previousButton,
