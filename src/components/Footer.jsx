@@ -267,7 +267,7 @@ const Footer = () => {
           >
             <div className="flex flex-col items-center justify-center space-y-4">
               <p className="text-center text-sm text-primary-300">
-                © 2024{" "}
+                2024{" "}
                 <a
                   href="https://tarah.ae/"
                   target="_blank"
