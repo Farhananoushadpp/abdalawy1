@@ -1,8 +1,23 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, EffectFade } from "swiper/modules";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import "swiper/css";
 import "swiper/css/effect-fade";
+
+const getVideoSources = (videoPath) => {
+  const videoName = videoPath.split('/').pop().replace(/\.(mp4|webm)$/, '');
+  const sources = [];
+  
+  // Check which formats exist for this video
+  if (videoName === 'video1' || videoName === 'video2') {
+    sources.push({ src: `/images/videos/${videoName}.webm`, type: 'video/webm' });
+  } else if (videoName === 'video3' || videoName === 'video4') {
+    sources.push({ src: `/images/videos/${videoName}.mp4`, type: 'video/mp4' });
+  }
+  
+  return sources;
+};
 
 const slides = [
   {
@@ -16,7 +31,7 @@ const slides = [
     description:
       "Embark on extraordinary journeys with our premium travel and tourism services. From exotic destinations to cultural experiences, we craft unforgettable adventures tailored to your dreams.",
     button: "Start Your Journey",
-    video: "/images/videos/video1.webp",
+    video: "/images/videos/video1.mp4",
     fallback: "/images/banners/tourism.webp",
     service: "Travel and Tourism Services",
     features: [
@@ -37,7 +52,7 @@ const slides = [
     description:
       "Elevate your global journey with trusted immigration solutions that guide, support, and open new opportunities worldwide.",
     button: "Contact Us",
-    video: "/images/videos/video2.webm",
+    video: "/images/videos/video2.mp4",
     fallback: "/images/banners/emmigration.webp",
     service: "Emmigration Services",
   },
@@ -52,7 +67,7 @@ const slides = [
     description:
       "Upgrade your holiday moments with thoughtfully planned travel services that relax, inspire, and leave lasting memories.",
     button: "Contact Us",
-    video: "/images/videos/video3.webm",
+    video: "/images/videos/video3.mp4",
     fallback: "/images/banners/holidays.webp",
     service: "Holiday Packages",
   },
@@ -67,13 +82,24 @@ const slides = [
     description:
       "Streamline your approvals with reliable document clearing services that save time, reduce effort, and ensure compliance.",
     button: "Contact Us",
-    video: "/images/videos/video4.webm",
+    video: "/images/videos/video4.mp4",
     fallback: "/images/banners/document_clearing.webp",
     service: "Document Clearing Services",
   },
 ];
 
 const Banner = () => {
+  const [videoErrors, setVideoErrors] = useState({});
+  const [videoLoaded, setVideoLoaded] = useState({});
+
+  const handleVideoError = (index) => {
+    setVideoErrors(prev => ({ ...prev, [index]: true }));
+  };
+
+  const handleVideoLoaded = (index) => {
+    setVideoLoaded(prev => ({ ...prev, [index]: true }));
+  };
+
   return (
     <Swiper
       modules={[Autoplay, EffectFade]}
@@ -92,20 +118,32 @@ const Banner = () => {
           <div
             className="sliderContent relative h-full w-full"
             style={{
-              background: `black`,
+              background: `url(${item.fallback}) center/cover no-repeat`,
             }}
           >
             {/* Video Background */}
-            <video
-              className="absolute inset-0 h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster={item.fallback}
-            >
-              <source src={item.video} type="video/mp4" />
-            </video>
+            {!videoErrors[index] && (
+              <video
+                className="absolute inset-0 h-full w-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster={item.fallback}
+                onError={() => handleVideoError(index)}
+                onLoadedData={() => handleVideoLoaded(index)}
+                onCanPlay={() => handleVideoLoaded(index)}
+                style={{ 
+                  opacity: videoLoaded[index] ? 1 : 0,
+                  transition: 'opacity 0.5s ease-in-out'
+                }}
+              >
+                {getVideoSources(item.video).map((source, srcIndex) => (
+                  <source key={srcIndex} src={source.src} type={source.type} />
+                ))}
+              </video>
+            )}
 
             {/* Overlay for text readability */}
             <div className="absolute inset-0 bg-black/40"></div>

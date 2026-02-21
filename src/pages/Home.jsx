@@ -4,15 +4,38 @@ import { Autoplay, EffectFade } from "swiper/modules";
 import { motion } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 import LazyImage from "../components/LazyImage";
+import PropTypes from "prop-types";
 import "swiper/css";
 import "swiper/css/effect-fade";
 
-const OptimizedVideo = ({ src, poster, videoId, className }) => {
+const getVideoSources = (videoPath) => {
+  const videoName = videoPath.split('/').pop().replace(/\.(mp4|webm)$/, '');
+  const sources = [];
+  
+  // Check which formats exist for this video
+  if (videoName === 'video1' || videoName === 'video2') {
+    sources.push({ src: `/images/videos/${videoName}.webm`, type: 'video/webm' });
+  } else if (videoName === 'video3' || videoName === 'video4') {
+    sources.push({ src: `/images/videos/${videoName}.mp4`, type: 'video/mp4' });
+  }
+  
+  return sources;
+};
+
+const OptimizedVideo = ({ src, videoId }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const videoRef = useRef(null);
 
   useEffect(() => {
+    // Start loading immediately for all home banner videos
+    const immediateLoad = ['video1', 'video2', 'video3', 'video4'].includes(videoId);
+    
+    if (immediateLoad) {
+      setIsInView(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -28,7 +51,7 @@ const OptimizedVideo = ({ src, poster, videoId, className }) => {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [videoId]);
 
   useEffect(() => {
     if (isInView && videoRef.current && !isLoaded) {
@@ -48,19 +71,25 @@ const OptimizedVideo = ({ src, poster, videoId, className }) => {
   return (
     <video
       ref={videoRef}
-      className={className}
+      className="absolute inset-0 h-full w-full object-cover"
       autoPlay={isLoaded}
       muted
       loop
       playsInline
-      preload="none"
-      poster={poster}
+      preload="auto"
       onCanPlay={handleCanPlay}
       onLoadStart={() => console.log(`Video ${videoId} loading started`)}
     >
-      <source src={src} type="video/mp4" />
+      {getVideoSources(src).map((source, index) => (
+        <source key={index} src={source.src} type={source.type} />
+      ))}
     </video>
   );
+};
+
+OptimizedVideo.propTypes = {
+  src: PropTypes.string.isRequired,
+  videoId: PropTypes.string.isRequired,
 };
 
 const Home = () => {
@@ -75,7 +104,7 @@ const Home = () => {
           modules={[Autoplay, EffectFade]}
           effect="fade"
           autoplay={{
-            delay: 3000,
+            delay: 7000,
             disableOnInteraction: false,
           }}
           loop={true}
@@ -84,12 +113,10 @@ const Home = () => {
           className="h-full w-full"
         >
           <SwiperSlide>
-            <div className="relative h-full w-full">
+            <div className="relative h-full w-full bg-gradient-to-br from-primary-900 to-primary-600">
               <OptimizedVideo
                 src="/images/videos/video1.webm"
-                poster="/images/videos/poster1.jpg"
                 videoId="video1"
-                className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60"></div>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -140,12 +167,10 @@ const Home = () => {
           </SwiperSlide>
 
           <SwiperSlide>
-            <div className="relative h-full w-full">
+            <div className="relative h-full w-full bg-gradient-to-br from-primary-900 to-primary-600">
               <OptimizedVideo
                 src="/images/videos/video2.webm"
-                poster="/images/videos/poster2.jpg"
                 videoId="video2"
-                className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60"></div>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -196,12 +221,10 @@ const Home = () => {
           </SwiperSlide>
 
           <SwiperSlide>
-            <div className="relative h-full w-full">
+            <div className="relative h-full w-full bg-gradient-to-br from-primary-900 to-primary-600">
               <OptimizedVideo
-                src="/images/videos/video3.webm"
-                poster="/images/videos/poster3.jpg"
+                src="/images/videos/video3.mp4"
                 videoId="video3"
-                className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60"></div>
               <div className="absolute inset-0 flex items-center justify-center">
@@ -254,12 +277,10 @@ const Home = () => {
           </SwiperSlide>
 
           <SwiperSlide>
-            <div className="relative h-full w-full">
+            <div className="relative h-full w-full bg-gradient-to-br from-primary-900 to-primary-600">
               <OptimizedVideo
-                src="/images/videos/video4.webm"
-                poster="/images/videos/poster4.jpg"
+                src="/images/videos/video4.mp4"
                 videoId="video4"
-                className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/60"></div>
               <div className="absolute inset-0 flex items-center justify-center">
